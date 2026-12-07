@@ -217,8 +217,7 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
   .grab{display:block;flex:none;width:100%;height:22px;border:0;background:none;padding:0;cursor:grab;touch-action:none;position:relative}
   .grab i{position:absolute;left:50%;top:9px;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:#d4d4cf}
   .grab:focus-visible{outline-offset:-4px}
-  .tabs{flex:none;display:flex;gap:4px;padding:2px 12px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;touch-action:pan-x;transition:border-color .3s}
-  .rail.collapsed .tabs{border-bottom-color:transparent}
+  .tabs{flex:none;display:flex;gap:4px;padding:2px 12px 12px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
   .tabs::-webkit-scrollbar{display:none}
   .tabs button{flex:1 0 auto;border:0;background:var(--card);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--mute);min-height:40px;white-space:nowrap}
   .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
