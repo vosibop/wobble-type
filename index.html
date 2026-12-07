@@ -187,17 +187,7 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
 .toast{position:fixed;left:calc(50% + 208px);bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:10}
 
 /* ---- narrow screens: frame on top, panel below ---- */
-@media(max-width:900px){
-  .app{height:auto;display:flex;flex-direction:column-reverse}
-  .stagewrap{position:sticky;top:0;height:min(56vh,520px);z-index:2}
-  .stage{padding:16px 0 70px}
-  .bar{left:50%;width:calc(100% - 24px);bottom:12px}
-  .rail{position:static;width:auto;margin:12px;border-radius:20px}
-  .scroll{overflow:visible}
-  .hint{display:none}
-  .toast{left:50%}
-}
-@media(max-width:420px){.editor{grid-template-columns:110px minmax(0,1fr)}.wheel{width:110px;height:110px}.scroll{padding:0 16px 8px}.brand,.foot{padding-left:16px;padding-right:16px}}
+@media(max-width:420px){.editor{grid-template-columns:110px minmax(0,1fr)}.wheel{width:110px;height:110px}}
 
 /* ---- stacked rows (label above control) ---- */
 .scenes{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
@@ -206,17 +196,29 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
 .f.stack .seg.pills button{font-size:13px}
 /* ---- mobile segmented menu ---- */
 .tabs{display:none}
+/* ---- phones: fixed canvas on top, floating bottom sheet; only the sheet's middle scrolls ---- */
 @media(max-width:900px){
-  .rail{overflow:visible}
-  .tabs{display:flex;gap:4px;padding:8px;margin:0;position:sticky;top:min(56vh,520px);z-index:3;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;border-radius:20px 20px 0 0}
+  :root{--sheet:min(50vh,460px);--sheet:min(50dvh,460px)}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  .app{height:100vh;height:100dvh}
+  .stagewrap{position:fixed;left:0;right:0;top:0;bottom:calc(var(--sheet) + 16px)}
+  .stage{padding:56px 16px 92px}
+  .bar{left:16px;right:16px;width:auto;transform:none;bottom:8px}
+  .hint{display:none}
+  .toast{left:50%;bottom:calc(var(--sheet) + 32px)}
+  .brand{position:fixed;top:16px;left:16px;z-index:5;padding:0;border:0;background:none;gap:8px}
+  .brand .mark{width:24px;height:24px}
+  .brand .logo{font-size:18px}
+  .rail{position:fixed;left:16px;right:16px;bottom:16px;top:auto;width:auto;height:var(--sheet);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+  .tabs{flex:none;display:flex;gap:4px;padding:12px 12px 10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tabs button{flex:1 0 auto;border:0;background:var(--card);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--mute);min-height:40px;white-space:nowrap}
   .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
-  .brand{display:none}
-  .rail .sec{display:none;border:0}
+  .scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px}
+  .rail .sec{display:none;border:0;padding:0}
   .rail .sec.on{display:block}
   .rail .sec>h2{display:none}
-  .foot{position:sticky;bottom:0;z-index:3;border-radius:0 0 20px 20px;display:flex;gap:6px;padding:10px 12px 12px}
+  .foot{flex:none;display:flex;gap:6px;padding:12px 16px 16px}
   .foot .go{flex:1}
   #reset{flex:none;width:auto;padding:0 14px}
 }
@@ -603,7 +605,7 @@ const curT=()=>playing?((performance.now()-t0)/1000)%totT():tP%totT();
 let dragSc=0;
 function sizeCanvas(){
   const[w,h]=dims(S,M);const r=stage.getBoundingClientRect(),cs=getComputedStyle(stage),pl=parseFloat(cs.paddingLeft)||0,pb=(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.paddingTop)||0);
-  const sc=dragSc||Math.min((r.width-pl-64)/w,(r.height-pb-60)/h);
+  const sc=dragSc||Math.min((r.width-pl-64)/w,(r.height-pb-(innerWidth<=900?16:60))/h);
   const cw=Math.max(40,Math.floor(w*sc)),ch=Math.max(40,Math.floor(h*sc));
   const dpr=Math.min(2,window.devicePixelRatio||1);
   cv.style.width=cw+'px';cv.style.height=ch+'px';
