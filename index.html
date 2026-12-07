@@ -203,15 +203,15 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
   :root{--sheet:min(50vh,460px);--sheet:min(50dvh,460px)}
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   .app{height:100vh;height:100dvh}
-  .stagewrap{position:fixed;left:0;right:0;top:0;bottom:calc(var(--sh,var(--sheet)) + 16px);transition:bottom .42s cubic-bezier(.22,1,.36,1)}
+  .stagewrap{position:fixed;left:0;right:0;top:0;bottom:calc(var(--sh,var(--sheet)) + 8px);transition:bottom .42s cubic-bezier(.22,1,.36,1)}
   .stage{padding:56px 16px 92px}
   .bar{left:16px;right:16px;width:auto;transform:none;bottom:8px}
   .hint{display:none}
-  .toast{left:50%;bottom:calc(var(--sh,var(--sheet)) + 32px)}
+  .toast{left:50%;bottom:calc(var(--sh,var(--sheet)) + 24px)}
   .brand{position:fixed;top:16px;left:16px;z-index:5;padding:0;border:0;background:none;gap:8px}
   .brand .mark{width:24px;height:24px}
   .brand .logo{font-size:18px}
-  .rail{position:fixed;left:16px;right:16px;bottom:16px;top:auto;width:auto;height:var(--sh,var(--sheet));border-radius:24px;overflow:hidden;display:block;transition:height .42s cubic-bezier(.22,1,.36,1)}
+  .rail{position:fixed;left:8px;right:8px;bottom:8px;top:auto;width:auto;height:var(--sh,var(--sheet));border-radius:24px;overflow:hidden;display:block;transition:height .42s cubic-bezier(.22,1,.36,1)}
   body.sheetdrag .rail,body.sheetdrag .stagewrap{transition:none}
   .sheet{display:flex;flex-direction:column;height:var(--sheet)}
   .grab{display:block;flex:none;width:100%;height:22px;border:0;background:none;padding:0;cursor:grab;touch-action:none;position:relative}
