@@ -195,22 +195,30 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
 .f.stack .swatches button{aspect-ratio:auto;height:34px}
 .f.stack .seg.pills button{font-size:13px}
 /* ---- mobile segmented menu ---- */
+.sheet{display:contents}
+.grab{display:none}
 .tabs{display:none}
 /* ---- phones: fixed canvas on top, floating bottom sheet; only the sheet's middle scrolls ---- */
 @media(max-width:900px){
   :root{--sheet:min(50vh,460px);--sheet:min(50dvh,460px)}
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   .app{height:100vh;height:100dvh}
-  .stagewrap{position:fixed;left:0;right:0;top:0;bottom:calc(var(--sheet) + 16px)}
+  .stagewrap{position:fixed;left:0;right:0;top:0;bottom:calc(var(--sh,var(--sheet)) + 16px);transition:bottom .42s cubic-bezier(.22,1,.36,1)}
   .stage{padding:56px 16px 92px}
   .bar{left:16px;right:16px;width:auto;transform:none;bottom:8px}
   .hint{display:none}
-  .toast{left:50%;bottom:calc(var(--sheet) + 32px)}
+  .toast{left:50%;bottom:calc(var(--sh,var(--sheet)) + 32px)}
   .brand{position:fixed;top:16px;left:16px;z-index:5;padding:0;border:0;background:none;gap:8px}
   .brand .mark{width:24px;height:24px}
   .brand .logo{font-size:18px}
-  .rail{position:fixed;left:16px;right:16px;bottom:16px;top:auto;width:auto;height:var(--sheet);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
-  .tabs{flex:none;display:flex;gap:4px;padding:12px 12px 10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .rail{position:fixed;left:16px;right:16px;bottom:16px;top:auto;width:auto;height:var(--sh,var(--sheet));border-radius:24px;overflow:hidden;display:block;transition:height .42s cubic-bezier(.22,1,.36,1)}
+  body.sheetdrag .rail,body.sheetdrag .stagewrap{transition:none}
+  .sheet{display:flex;flex-direction:column;height:var(--sheet)}
+  .grab{display:block;flex:none;width:100%;height:22px;border:0;background:none;padding:0;cursor:grab;touch-action:none;position:relative}
+  .grab i{position:absolute;left:50%;top:9px;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:#d4d4cf}
+  .grab:focus-visible{outline-offset:-4px}
+  .tabs{flex:none;display:flex;gap:4px;padding:2px 12px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;touch-action:pan-x;transition:border-color .3s}
+  .rail.collapsed .tabs{border-bottom-color:transparent}
   .tabs::-webkit-scrollbar{display:none}
   .tabs button{flex:1 0 auto;border:0;background:var(--card);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--mute);min-height:40px;white-space:nowrap}
   .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
@@ -231,6 +239,8 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
     <svg class="mark" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="6" height="26" rx="3"/><rect x="11" y="4" width="11" height="26" rx="5.5"/><rect x="24" y="4" width="4" height="26" rx="2"/><rect x="29.5" y="4" width="2.5" height="26" rx="1.25"/></svg>
     <h1 class="logo" id="logo" aria-label="Wobble Type">Wobble Type</h1>
   </header>
+  <div class="sheet" id="sheet">
+  <button class="grab" id="grab" aria-label="Hide settings" aria-expanded="true"><i></i></button>
   <nav class="tabs" id="tabs" aria-label="Settings sections"></nav>
   <div class="scroll">
   <section class="sec">
@@ -348,6 +358,7 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
     </div>
     <button class="btn ghost" id="reset">Reset tool</button>
   </footer>
+  </div>
 </aside>
 
 <main class="stagewrap" id="wrap">
@@ -993,6 +1004,50 @@ function toast(m){const d=document.createElement('div');d.className='toast';d.te
     if(scroll){const t=$('tabs'),b=t.children[i];if(b)t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}requestAnimationFrame(paintWheel)};
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)};
   show(0);
+}
+/* ---------- mobile bottom sheet: collapse to tabs, drag to open/close ---------- */
+{
+  const mq=matchMedia('(max-width:900px)'),rail=document.querySelector('.rail'),sheet=$('sheet'),root=document.documentElement;
+  let open=true,d=null,justDragged=false;
+  const fullH=()=>sheet.getBoundingClientRect().height;
+  const minH=()=>$('grab').offsetHeight+$('tabs').offsetHeight;
+  const setH=px=>root.style.setProperty('--sh',px+'px');
+  function snap(o){
+    open=o;rail.classList.toggle('collapsed',!o);setH(o?fullH():minH());
+    $('grab').setAttribute('aria-expanded',o);$('grab').setAttribute('aria-label',o?'Hide settings':'Show settings');
+  }
+  const sync=()=>{if(mq.matches)snap(open);else{root.style.removeProperty('--sh');rail.classList.remove('collapsed')}};
+  mq.addEventListener('change',sync);addEventListener('resize',()=>{if(mq.matches&&!d)setH(open?fullH():minH())});
+  $('grab').addEventListener('click',()=>{if(justDragged)return;snap(!open)});
+  // tapping a tab while collapsed opens the sheet (the tab handler still picks the section)
+  $('tabs').addEventListener('click',e=>{if(justDragged){e.stopImmediatePropagation();e.preventDefault();return}if(mq.matches&&!open&&e.target.closest('button'))snap(true)},true);
+  const head=[$('grab'),$('tabs')];
+  head.forEach(el=>el.addEventListener('pointerdown',e=>{
+    if(!mq.matches)return;
+    d={x:e.clientX,y:e.clientY,h:rail.getBoundingClientRect().height,t:performance.now(),py:e.clientY,pt:performance.now(),v:0,drag:false};
+  }));
+  addEventListener('pointermove',e=>{
+    if(!d)return;
+    const dx=e.clientX-d.x,dy=e.clientY-d.y;
+    if(!d.drag){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){d.drag=true;document.body.classList.add('sheetdrag')}else return}
+    e.preventDefault();
+    const now=performance.now();d.v=(e.clientY-d.py)/Math.max(1,now-d.pt);d.py=e.clientY;d.pt=now;
+    const lo=minH(),hi=fullH();let h=d.h-dy;
+    if(h>hi)h=hi+(h-hi)*.25;if(h<lo)h=lo-(lo-h)*.25; // a little rubber band past the ends
+    setH(h);
+  },{passive:false});
+  const end=()=>{
+    if(!d)return;
+    if(d.drag){
+      const lo=minH(),hi=fullH(),h=rail.getBoundingClientRect().height;
+      const o=d.v<-.35?true:d.v>.35?false:h>(lo+hi)/2;
+      document.body.classList.remove('sheetdrag');snap(o);
+      justDragged=true;setTimeout(()=>justDragged=false,60);
+    }
+    d=null;
+  };
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  sync();
 }
 /* ---------- boot ---------- */
 if(S.fgMode!=='manual')S.fg=autoFg(S.bg,S.fgMode);
