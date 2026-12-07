@@ -198,6 +198,31 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
   .toast{left:50%}
 }
 @media(max-width:420px){.f{grid-template-columns:78px minmax(0,1fr)}.editor{grid-template-columns:110px minmax(0,1fr)}.wheel{width:110px;height:110px}.scroll{padding:0 16px 8px}.brand,.foot{padding-left:16px;padding-right:16px}}
+
+/* ---- stacked rows (label above control) ---- */
+.f.stack{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+.f.stack>.k{padding:0}
+.f.stack:first-of-type{margin-top:0}
+.scenes{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.scenes button{width:100%;text-align:left;padding:9px 10px!important;min-height:36px}
+.f.stack .swatches button{aspect-ratio:auto;height:34px}
+.f.stack .seg.pills button{font-size:13px}
+/* ---- mobile segmented menu ---- */
+.tabs{display:none}
+@media(max-width:900px){
+  .rail{overflow:visible}
+  .tabs{display:flex;gap:4px;padding:8px;margin:0;position:sticky;top:min(56vh,520px);z-index:3;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;border-radius:20px 20px 0 0}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:1 0 auto;border:0;background:var(--card);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--mute);min-height:40px;white-space:nowrap}
+  .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+  .brand{display:none}
+  .rail .sec{display:none;border:0}
+  .rail .sec.on{display:block}
+  .rail .sec>h2{display:none}
+  .foot{position:sticky;bottom:0;z-index:3;border-radius:0 0 20px 20px;display:flex;gap:6px;padding:10px 12px 12px}
+  .foot .go{flex:1}
+  #reset{flex:none;width:auto;padding:0 14px}
+}
 </style>
 </head>
 <body>
@@ -207,6 +232,7 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
     <svg class="mark" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="6" height="26" rx="3"/><rect x="11" y="4" width="11" height="26" rx="5.5"/><rect x="24" y="4" width="4" height="26" rx="2"/><rect x="29.5" y="4" width="2.5" height="26" rx="1.25"/></svg>
     <h1 class="logo" id="logo" aria-label="Wobble Type">Wobble Type</h1>
   </header>
+  <nav class="tabs" id="tabs" aria-label="Settings sections"></nav>
   <div class="scroll">
   <section class="sec">
     <h2>Words</h2>
@@ -239,13 +265,13 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
 
     <section class="sec">
     <h2>Colour</h2>
-    <div class="f top" id="sceneRow" hidden><span class="k">Editing</span>
+    <div class="f stack" id="sceneRow" hidden><span class="k">Editing text</span>
       <div class="scenes" id="scenes"></div></div>
-    <div class="f top"><span class="k">Background</span>
+    <div class="f stack"><span class="k">Background</span>
       <div class="swatches" id="bgPresets"></div></div>
-    <div class="f top"><span class="k">Type colour</span>
+    <div class="f stack"><span class="k">Type colour</span>
       <div class="seg pills" data-k="fgMode"><button data-v="comp">Complement</button><button data-v="bright">Brighter</button><button data-v="manual">My pick</button></div></div>
-    <div class="f top"><span class="k">Fine-tune</span>
+    <div class="f stack"><span class="k">Fine-tune</span>
       <div class="sw">
         <button class="swb" id="swBg" aria-pressed="true"><i id="swBgI"></i><span>Back<b id="swBgT">#1B1140</b></span></button>
         <button class="swb" id="swFg" aria-pressed="false"><i id="swFgI"></i><span>Type<b id="swFgT">#B9A7FF</b></span></button>
@@ -959,6 +985,16 @@ $('mSave').onclick=async()=>{
 };
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 
+/* ---------- mobile section tabs ---------- */
+{
+  const secs=[...document.querySelectorAll('.rail .sec')];
+  const names=secs.map(x=>x.querySelector('h2').textContent.replace(' settings',''));
+  $('tabs').innerHTML=names.map((n,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}">${n}</button>`).join('');
+  const show=(i,scroll)=>{secs.forEach((x,j)=>x.classList.toggle('on',j===i));$('tabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+    if(scroll){const t=$('tabs'),b=t.children[i];if(b)t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}requestAnimationFrame(paintWheel)};
+  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)};
+  show(0);
+}
 /* ---------- boot ---------- */
 if(S.fgMode!=='manual')S.fg=autoFg(S.bg,S.fgMode);
 setTimeout(gifNote,0);
