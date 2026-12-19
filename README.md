@@ -10,12 +10,15 @@ A playful kinetic typography tool. Type some words, pick any Google Font, choose
 
 Every text in a sequence now has its own way of coming in and going out.
 
+- **Combos:** 12 hand-picked enter and exit pairs, each with a live preview: Classic, Squish & Sink, Rise & Fall, Drop & Float, Swipe Through, Stack & Squish, Spin & Pop, Soft Pop, Typewriter, Flip Book, Clean Wipe and Bloom. One tap sets the entrance, the exit and what moves
+- **Shuffle combos** gives every text a random combo, so a shuffle always looks good
+- **Fine-tune:** for full control, open "Fine-tune enter and exit" to pick each side separately
+
 - **12 transitions** for entering and leaving: Squish, Pop, Up, Down, Left, Right, Fade, Spin, Stretch, Flip, Wipe and None
 - **Per text:** pick a text in the Transitions section and give it its own enter and exit, so `LAGOS, ACCRA, BALI` can rise in, spin in and wipe in
 - **Stretch** stacks the words, one per line, and grows them up from the bottom. With Words, the first word fills the frame, then each next word grows in underneath and squeezes the ones above until they share the frame. Full text rises as one block, and Letters grows each letter in turn. On exit it plays in reverse
 - **Applies to:** for each text, choose whether its transitions move the full text at once, word by word, or letter by letter (None plus Letters gives a typewriter). It follows the Each text / All texts switch
 - **Each text or all texts:** give every text its own pair, or switch to "All texts" to use one pair throughout. Switching back keeps each text's own picks
-- **Shuffle transitions** picks a random pair for every text, or one shared pair in "All texts" mode
 - Choosing a transition replays that moment in the preview, and GIF and MP4 exports include every transition
 
 A single text set to None in and None out loops without leaving, as in V1.

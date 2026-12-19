@@ -190,6 +190,21 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
 /* ---- narrow screens: frame on top, panel below ---- */
 @media(max-width:420px){.editor{grid-template-columns:110px minmax(0,1fr)}.wheel{width:110px;height:110px}}
 
+/* ---- transition combos ---- */
+.combos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.combos button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:5px 5px 8px;text-align:left;display:grid;gap:7px;transition:border-color .15s,background .15s}
+.combos button:hover{border-color:#d6d6d1}
+.combos button[aria-pressed=true]{border-color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--ink) inset}
+.combos canvas{width:100%;height:68px;border-radius:9px;display:block}
+.combos b{font-size:13px;font-weight:600;padding:0 5px;line-height:1.15}
+.combos small{font-size:11px;color:var(--mute);padding:0 5px;margin-top:-4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.custom{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.custom>summary{list-style:none;cursor:pointer;padding:12px 0;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+details.custom>summary::-webkit-details-marker{display:none}
+details.custom>summary::after{content:"";width:8px;height:8px;border-right:1.6px solid var(--mute);border-bottom:1.6px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details.custom[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.custom[open]{padding-bottom:14px}
+details.custom>.f:first-of-type{margin-top:4px}
 /* ---- transition tiles ---- */
 .tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tiles.t4 button{padding:8px 2px 6px;font-size:11px}
@@ -332,6 +347,13 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
       <div class="seg pills" data-k="tmode"><button data-v="each">Each text</button><button data-v="all">All texts</button></div></div>
     <div class="f stack" id="sceneRow2" hidden><span class="k">Editing text</span>
       <div class="scenes" id="scenes2"></div></div>
+    <div class="f top"><span class="k">Combo<output id="comboO"></output></span>
+      <div class="combos" id="combos" role="group" aria-label="Transition combos"></div></div>
+    <div class="act">
+      <button class="btn pri" id="tShuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l9 10h6M3 17h3l3-3.3M15 7h6M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle combos</button>
+    </div>
+    <details class="custom" id="custom">
+      <summary>Fine-tune enter and exit</summary>
     <div class="f top"><span class="k">Enter<output id="tInO"></output></span>
       <div class="tiles t4" id="tIn" role="group" aria-label="How the text comes in"><button data-t="squish"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="5" width="5" height="14" rx="1.5"/><rect class="fl" x="12" y="5" width="22" height="14" rx="2"/></svg>Squish</button><button data-t="pop"><svg viewBox="0 0 38 24"><rect class="fl" x="14" y="7" width="10" height="10" rx="2"/><rect x="8" y="2" width="22" height="20" rx="3" stroke-dasharray="3 2.5"/></svg>Pop</button><button data-t="up"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="11" width="14" height="11" rx="2"/><path d="M19 8V2M16 5l3-3 3 3"/></svg>Up</button><button data-t="down"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="2" width="14" height="11" rx="2"/><path d="M19 16v6M16 19l3 3 3-3"/></svg>Down</button><button data-t="left"><svg viewBox="0 0 38 24"><rect class="fl" x="20" y="6" width="12" height="12" rx="2"/><path d="M15 12H5M8 9l-3 3 3 3"/></svg>Left</button><button data-t="right"><svg viewBox="0 0 38 24"><rect class="fl" x="6" y="6" width="12" height="12" rx="2"/><path d="M23 12h10M30 9l3 3-3 3"/></svg>Right</button><button data-t="fade"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="6" width="8" height="12" rx="1.5" opacity=".2"/><rect class="fl" x="15" y="6" width="8" height="12" rx="1.5" opacity=".55"/><rect class="fl" x="26" y="6" width="8" height="12" rx="1.5"/></svg>Fade</button><button data-t="spin"><svg viewBox="0 0 38 24"><path d="M27 12a8 8 0 1 1-2.3-5.6"/><path d="M27 3v4h-4"/></svg>Spin</button><button data-t="stretch"><svg viewBox="0 0 38 24"><rect x="9" y="2" width="20" height="9" rx="1.5" stroke-dasharray="3 2.5"/><rect class="fl" x="9" y="13" width="20" height="9" rx="1.5"/></svg>Stretch</button><button data-t="flip"><svg viewBox="0 0 38 24"><rect x="10" y="4" width="18" height="16" rx="2"/><rect class="fl" x="10" y="4" width="9" height="16" rx="2"/><path d="M19 1v22" stroke-dasharray="2.5 2"/></svg>Flip</button><button data-t="wipe"><svg viewBox="0 0 38 24"><rect x="6" y="4" width="26" height="16" rx="2"/><rect class="fl" x="6" y="4" width="14" height="16" rx="2"/></svg>Wipe</button><button data-t="none"><svg viewBox="0 0 38 24"><rect class="fl" x="10" y="4" width="18" height="16" rx="2"/></svg>None</button></div></div>
     <div class="f top"><span class="k">Exit<output id="tOutO"></output></span>
@@ -342,10 +364,8 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
         <button data-b="words"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="14" height="14" rx="2"/><rect x="21" y="5" width="14" height="14" rx="2" stroke-dasharray="3 2.5"/></svg>Words</button>
         <button data-b="letters"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="6" height="14" rx="1.5"/><rect class="fl" x="11" y="8" width="6" height="11" rx="1.5"/><rect class="fl" x="19" y="12" width="6" height="7" rx="1.5"/><rect x="27" y="16" width="6" height="3" rx="1.5"/></svg>Letters</button>
       </div></div>
-    <div class="act">
-      <button class="btn pri" id="tShuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l9 10h6M3 17h3l3-3.3M15 7h6M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle transitions</button>
-    </div>
-    <p class="note" id="tNote">Applies to picks what moves: the full text at once, word by word, or letter by letter. Squish pushes the other letters aside; Stretch grows up from the bottom.</p>
+      <p class="note" id="tNote">Applies to picks what moves: the full text at once, word by word, or letter by letter.</p>
+    </details>
   </section>
 
   <section class="sec">
@@ -746,6 +766,7 @@ function tick(){
   const t=curT();
   const zb=sceneAt(t,S,M).bg;if(wrapBg!==zb){wrapBg=zb;$('wrap').style.setProperty('--art',zb)}
   drawFrame(ctx,cv.width,cv.height,t,S,M);
+  drawCombos(performance.now());
   $('prog').style.width=(t/totT()*100)+'%';
   $('time').textContent=`${t.toFixed(1)} / ${totT().toFixed(1)}s`;
   requestAnimationFrame(tick);
@@ -867,6 +888,45 @@ const pickScene=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.d
   loadPal(i);renderScenes();seek(i*S.dur+S.dur*.45,false);persist();boing();};
 $('scenes').onclick=pickScene;$('scenes2').onclick=pickScene;
 
+/* ---------- transition combos: hand-picked enter + exit pairs ---------- */
+const COMBOS=[
+  {id:'classic',name:'Classic',in:'squish',out:'squish',by:'words'},
+  {id:'sink',name:'Squish & Sink',in:'squish',out:'stretch',by:'words'},
+  {id:'rise',name:'Rise & Fall',in:'up',out:'down',by:'letters'},
+  {id:'drop',name:'Drop & Float',in:'down',out:'up',by:'letters'},
+  {id:'swipe',name:'Swipe Through',in:'left',out:'left',by:'words'},
+  {id:'stack',name:'Stack & Squish',in:'stretch',out:'squish',by:'words'},
+  {id:'spin',name:'Spin & Pop',in:'spin',out:'pop',by:'letters'},
+  {id:'soft',name:'Soft Pop',in:'pop',out:'fade',by:'all'},
+  {id:'type',name:'Typewriter',in:'none',out:'none',by:'letters'},
+  {id:'flip',name:'Flip Book',in:'flip',out:'flip',by:'letters'},
+  {id:'wipe',name:'Clean Wipe',in:'wipe',out:'wipe',by:'all'},
+  {id:'bloom',name:'Bloom',in:'fade',out:'squish',by:'letters'}];
+const comboOf=p=>COMBOS.find(c=>c.in===p.in&&c.out===p.out&&c.by===(p.by||defBy(S)));
+$('combos').innerHTML=COMBOS.map(c=>`<button data-c="${c.id}" aria-pressed="false"><canvas aria-hidden="true"></canvas><b>${c.name}</b><small>${TNAME[c.in]} in, ${TNAME[c.out]} out</small></button>`).join('');
+$('combos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=COMBOS.find(x=>x.id===b.dataset.c);
+  ensureTrans(M.scenes.length);const p=curPair();p.in=c.in;p.out=c.out;p.by=c.by;
+  build();sizeCanvas();syncTransUI();persist();seek(S.cur*S.dur,true)};
+// live previews: each tile loops its combo on a short word, only while the tiles are on screen
+let combosOn=false;
+new IntersectionObserver(es=>{combosOn=es.some(x=>x.isIntersecting)}).observe($('combos'));
+let miniKey='',mini=null;
+function drawCombos(now){
+  if(!combosOn||!M.scenes)return;
+  const word=((M.labels[S.cur]||'').split(/\s+/).find(Boolean)||'TYPE').slice(0,5);
+  const key=word+S.family+S.weight+S.gap+S.stroke;
+  if(key!==miniKey){miniKey=key;mini=buildScene(word,-1,1)}
+  const D=2.3,dpr=Math.min(2,devicePixelRatio||1);
+  $('combos').querySelectorAll('button').forEach((b,i)=>{
+    const c=COMBOS[i],cv=b.firstChild,w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
+    if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+    const st={...S,dur:D,pad:.12,speed:Math.max(S.speed,1.2),tmode:'each',trans:[{in:c.in,out:c.out,by:c.by}]};
+    // each tile runs a little behind the one before, so the grid always shows a mix of moments
+    const t=((now/1000)-i*.19)%D;
+    drawScene(cv.getContext('2d'),w,h,(t+D)%D,st,mini,{bg:S.bg,fg:S.fg},0,true);
+  });
+}
+
 /* ---------- per-text transitions ---------- */
 function ensureTrans(n){
   if(!Array.isArray(S.trans))S.trans=[];
@@ -876,10 +936,13 @@ const allMode=()=>S.tmode==='all'&&M.scenes.length>1;
 const curPair=()=>allMode()?S.transAll:(S.trans[S.cur]||{in:'squish',out:'squish'});
 function syncTransUI(){
   const tr=curPair();
-  $('tNote').textContent=allMode()?'Every text uses this pair. Switch to Each text to give them their own; their earlier picks are kept.':'Applies to picks what moves: the full text at once, word by word, or letter by letter. Squish pushes the other letters aside; Stretch grows up from the bottom.';
+  $('tNote').textContent='Applies to picks what moves: the full text at once, word by word, or letter by letter.';
   $('tIn').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tr.in));
   $('tOut').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tr.out));
   $('tInO').textContent=TNAME[tr.in];$('tOutO').textContent=TNAME[tr.out];
+  const cb=comboOf(tr);
+  $('combos').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!cb&&b.dataset.c===cb.id));
+  $('comboO').textContent=cb?cb.name:'Custom';
   const by=tr.by||defBy(S);
   $('tBy').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===by));
   $('tByO').textContent={all:'Full text',words:'Words',letters:'Letters'}[by];
@@ -895,9 +958,9 @@ $('tIn').onclick=e=>{const b=e.target.closest('button');if(b)setTrans('in',b.dat
 $('tOut').onclick=e=>{const b=e.target.closest('button');if(b)setTrans('out',b.dataset.t)};
 $('tShuffle').onclick=()=>{
   const pool=TRANS.filter(k=>k!=='none');
-  const pick=()=>({in:pool[Math.floor(Math.random()*pool.length)],out:pool[Math.floor(Math.random()*pool.length)]});
-  // shuffle the enter and exit; keep what each one applies to
-  if(allMode())S.transAll={...S.transAll,...pick()};else S.trans=S.trans.map(p=>({...p,...pick()}));
+  // pick from the hand-picked combos so every shuffle looks good; neighbours get different ones
+  let last=null;const pick=()=>{let c;do{c=COMBOS[Math.floor(Math.random()*COMBOS.length)]}while(c===last);last=c;return{in:c.in,out:c.out,by:c.by}};
+  if(allMode())S.transAll=pick();else S.trans=S.trans.map(pick);
   build();sizeCanvas();
   syncTransUI();persist();seek(S.cur*S.dur,true);boing();
 };
