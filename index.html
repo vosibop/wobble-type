@@ -328,7 +328,7 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
 
   <section class="sec">
     <h2>Transitions</h2>
-    <div class="f stack" id="tModeRow" hidden><span class="k">Apply to</span>
+    <div class="f stack" id="tModeRow" hidden><span class="k">Set transitions for</span>
       <div class="seg pills" data-k="tmode"><button data-v="each">Each text</button><button data-v="all">All texts</button></div></div>
     <div class="f stack" id="sceneRow2" hidden><span class="k">Editing text</span>
       <div class="scenes" id="scenes2"></div></div>
@@ -336,16 +336,16 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
       <div class="tiles t4" id="tIn" role="group" aria-label="How the text comes in"><button data-t="squish"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="5" width="5" height="14" rx="1.5"/><rect class="fl" x="12" y="5" width="22" height="14" rx="2"/></svg>Squish</button><button data-t="pop"><svg viewBox="0 0 38 24"><rect class="fl" x="14" y="7" width="10" height="10" rx="2"/><rect x="8" y="2" width="22" height="20" rx="3" stroke-dasharray="3 2.5"/></svg>Pop</button><button data-t="up"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="11" width="14" height="11" rx="2"/><path d="M19 8V2M16 5l3-3 3 3"/></svg>Up</button><button data-t="down"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="2" width="14" height="11" rx="2"/><path d="M19 16v6M16 19l3 3 3-3"/></svg>Down</button><button data-t="left"><svg viewBox="0 0 38 24"><rect class="fl" x="20" y="6" width="12" height="12" rx="2"/><path d="M15 12H5M8 9l-3 3 3 3"/></svg>Left</button><button data-t="right"><svg viewBox="0 0 38 24"><rect class="fl" x="6" y="6" width="12" height="12" rx="2"/><path d="M23 12h10M30 9l3 3-3 3"/></svg>Right</button><button data-t="fade"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="6" width="8" height="12" rx="1.5" opacity=".2"/><rect class="fl" x="15" y="6" width="8" height="12" rx="1.5" opacity=".55"/><rect class="fl" x="26" y="6" width="8" height="12" rx="1.5"/></svg>Fade</button><button data-t="spin"><svg viewBox="0 0 38 24"><path d="M27 12a8 8 0 1 1-2.3-5.6"/><path d="M27 3v4h-4"/></svg>Spin</button><button data-t="stretch"><svg viewBox="0 0 38 24"><rect x="9" y="2" width="20" height="9" rx="1.5" stroke-dasharray="3 2.5"/><rect class="fl" x="9" y="13" width="20" height="9" rx="1.5"/></svg>Stretch</button><button data-t="flip"><svg viewBox="0 0 38 24"><rect x="10" y="4" width="18" height="16" rx="2"/><rect class="fl" x="10" y="4" width="9" height="16" rx="2"/><path d="M19 1v22" stroke-dasharray="2.5 2"/></svg>Flip</button><button data-t="wipe"><svg viewBox="0 0 38 24"><rect x="6" y="4" width="26" height="16" rx="2"/><rect class="fl" x="6" y="4" width="14" height="16" rx="2"/></svg>Wipe</button><button data-t="none"><svg viewBox="0 0 38 24"><rect class="fl" x="10" y="4" width="18" height="16" rx="2"/></svg>None</button></div></div>
     <div class="f top"><span class="k">Exit<output id="tOutO"></output></span>
       <div class="tiles t4" id="tOut" role="group" aria-label="How the text leaves"><button data-t="squish"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="5" width="5" height="14" rx="1.5"/><rect class="fl" x="12" y="5" width="22" height="14" rx="2"/></svg>Squish</button><button data-t="pop"><svg viewBox="0 0 38 24"><rect class="fl" x="14" y="7" width="10" height="10" rx="2"/><rect x="8" y="2" width="22" height="20" rx="3" stroke-dasharray="3 2.5"/></svg>Pop</button><button data-t="up"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="11" width="14" height="11" rx="2"/><path d="M19 8V2M16 5l3-3 3 3"/></svg>Up</button><button data-t="down"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="2" width="14" height="11" rx="2"/><path d="M19 16v6M16 19l3 3 3-3"/></svg>Down</button><button data-t="left"><svg viewBox="0 0 38 24"><rect class="fl" x="20" y="6" width="12" height="12" rx="2"/><path d="M15 12H5M8 9l-3 3 3 3"/></svg>Left</button><button data-t="right"><svg viewBox="0 0 38 24"><rect class="fl" x="6" y="6" width="12" height="12" rx="2"/><path d="M23 12h10M30 9l3 3-3 3"/></svg>Right</button><button data-t="fade"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="6" width="8" height="12" rx="1.5" opacity=".2"/><rect class="fl" x="15" y="6" width="8" height="12" rx="1.5" opacity=".55"/><rect class="fl" x="26" y="6" width="8" height="12" rx="1.5"/></svg>Fade</button><button data-t="spin"><svg viewBox="0 0 38 24"><path d="M27 12a8 8 0 1 1-2.3-5.6"/><path d="M27 3v4h-4"/></svg>Spin</button><button data-t="stretch"><svg viewBox="0 0 38 24"><rect x="9" y="2" width="20" height="9" rx="1.5" stroke-dasharray="3 2.5"/><rect class="fl" x="9" y="13" width="20" height="9" rx="1.5"/></svg>Stretch</button><button data-t="flip"><svg viewBox="0 0 38 24"><rect x="10" y="4" width="18" height="16" rx="2"/><rect class="fl" x="10" y="4" width="9" height="16" rx="2"/><path d="M19 1v22" stroke-dasharray="2.5 2"/></svg>Flip</button><button data-t="wipe"><svg viewBox="0 0 38 24"><rect x="6" y="4" width="26" height="16" rx="2"/><rect class="fl" x="6" y="4" width="14" height="16" rx="2"/></svg>Wipe</button><button data-t="none"><svg viewBox="0 0 38 24"><rect class="fl" x="10" y="4" width="18" height="16" rx="2"/></svg>None</button></div></div>
-    <div class="f top"><span class="k">Stagger</span>
-      <div class="seg tiles" data-k="reveal">
-        <button data-v="off"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="32" height="14" rx="2"/></svg>All at once</button>
-        <button data-v="words"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="14" height="14" rx="2"/><rect x="21" y="5" width="14" height="14" rx="2" stroke-dasharray="3 2.5"/></svg>By word</button>
-        <button data-v="letters"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="6" height="14" rx="1.5"/><rect class="fl" x="11" y="8" width="6" height="11" rx="1.5"/><rect class="fl" x="19" y="12" width="6" height="7" rx="1.5"/><rect x="27" y="16" width="6" height="3" rx="1.5"/></svg>By letter</button>
+    <div class="f top"><span class="k">Applies to<output id="tByO"></output></span>
+      <div class="tiles" id="tBy" role="group" aria-label="What each transition moves">
+        <button data-b="all"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="32" height="14" rx="2"/></svg>Full text</button>
+        <button data-b="words"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="14" height="14" rx="2"/><rect x="21" y="5" width="14" height="14" rx="2" stroke-dasharray="3 2.5"/></svg>Words</button>
+        <button data-b="letters"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="6" height="14" rx="1.5"/><rect class="fl" x="11" y="8" width="6" height="11" rx="1.5"/><rect class="fl" x="19" y="12" width="6" height="7" rx="1.5"/><rect x="27" y="16" width="6" height="3" rx="1.5"/></svg>Letters</button>
       </div></div>
     <div class="act">
       <button class="btn pri" id="tShuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l9 10h6M3 17h3l3-3.3M15 7h6M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle transitions</button>
     </div>
-    <p class="note" id="tNote">Squish pushes the other letters aside to make room. Stretch stacks the words and grows each line up from the bottom. The rest move letters that keep their place.</p>
+    <p class="note" id="tNote">Applies to picks what moves: the full text at once, word by word, or letter by letter. Squish pushes the other letters aside; Stretch grows up from the bottom.</p>
   </section>
 
   <section class="sec">
@@ -532,7 +532,7 @@ function buildScene(txt,i,n){
     }
     word++;rows.push({gl,n:k});
   }
-  const units=S.reveal==='letters'?letter:word;
+  const units=word;
   // natural aspect for "fit"
   let maxW=1,totH=0;const w=S.weight;
   for(const r of rows){
@@ -542,7 +542,7 @@ function buildScene(txt,i,n){
     for(const g of r.gl){if(g.sp)continue;const m=gm(S.family,w,g.ch);sw+=m.r-m.l+gN}
     r.asc=a||140;r.desc=d;maxW=Math.max(maxW,sw);totH+=r.asc+r.desc;
   }
-  return{rows,units,aspect:clamp(maxW/(totH||1),.45,4)};
+  return{rows,units,words:word,letters:letter,aspect:clamp(maxW/(totH||1),.45,4)};
 }
 function dims(st,mo){
   if(st.ratio==='custom')return[even(st.cw),even(st.ch)];
@@ -572,9 +572,13 @@ function drawFrame(ctx,W,H,t,st,mo){
 // each text has an enter and an exit; units (whole text, words or letters) run them in a stagger
 const TRANS=['squish','pop','up','down','left','right','fade','spin','stretch','flip','wipe','none'];
 const TNAME={squish:'Squish',pop:'Pop',up:'Up',down:'Down',left:'Left',right:'Right',fade:'Fade',spin:'Spin',stretch:'Stretch',flip:'Flip',wipe:'Wipe',none:'None'};
+const BYMAP={off:'all',whole:'all',all:'all',words:'words',letters:'letters'};
+const defBy=st=>BYMAP[st.reveal]||'words';
 const sceneTrans=(st,si,multi)=>(multi&&st.tmode==='all'&&st.transAll)||(st.trans&&st.trans[si])||{in:'squish',out:'squish'};
 // how far through its entrance (0..1+, may overshoot) and exit (0 = in place, 1 = gone) a unit is
-function tIn(kind,x,bz){if(x<=0)return 0;if(x>=1)return 1;if(kind==='fade'||kind==='wipe')return cubic(x);return ease(x,clamp(bz+.15,0,1))}
+function tIn(kind,x,bz){if(x<=0)return 0;if(x>=1)return 1;if(kind==='fade'||kind==='wipe')return cubic(x);
+  if(kind==='up'||kind==='down'||kind==='left'||kind==='right'||kind==='spin'){const c1=1.70158*(.4+bz*1.2),c3=c1+1,y=x-1;return 1+c3*y*y*y+c1*y*y}
+  return ease(x,clamp(bz+.15,0,1))}
 function tOut(kind,x,bz){if(x<=0)return 0;if(x>=1)return 1;if(kind==='fade'||kind==='wipe')return x*x;const c1=1.70158*(.4+bz),c3=c1+1;return c3*x*x*x-c1*x*x}
 function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
   ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
@@ -582,7 +586,7 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
   const rows=sc.rows;if(!rows.length)return;
   const tr=sceneTrans(st,si,multi),TI=tr.in,TO=tr.out;
   const still=!multi&&TI==='none'&&TO==='none'; // a single text with no transitions loops seamlessly
-  const rv=still?'off':st.reveal==='off'?'whole':st.reveal;
+  const by=tr.by||defBy(st),rv=still?'off':by==='all'?'whole':by;
   const D=st.dur,A=st.wobble,bz=st.bounce;
   const fi=wInfo(BY.get(st.family));
   const pad=st.pad*Math.min(W,H),BW=W-2*pad,BH=H-2*pad;
@@ -590,8 +594,8 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
   const bt=(t/D)*N,b=Math.floor(bt)%N,pb=(b-1+N)%N,e=ease(Math.min(1,(bt-Math.floor(bt))/.85),bz);
   const kc=Math.max(1,Math.round(N/2));
   // enter/exit timeline
-  const U=rv==='off'?0:rv==='whole'?1:sc.units;
-  const slow=k=>k==='up'||k==='down'||k==='left'||k==='right'||k==='spin';
+  const U=rv==='off'?0:rv==='whole'?1:rv==='letters'?sc.letters:sc.words;
+  const slow=k=>k==='up'||k==='down'||k==='left'||k==='right'||k==='spin'||k==='stretch';
   const pI=slow(TI)?.8:.62,pO=slow(TO)?.55:.42;
   const stg=U>1?clamp((D*.32-pI)/(U-1),.035,.24):0;
   const stgO=stg*.55,outStart=D-(stgO*Math.max(0,U-1)+pO)-.04;
@@ -599,12 +603,14 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
   // squish changes how much width a unit takes; the other transitions move units that keep their place
   const pres=u=>{if(!U)return 1;const a=TI==='squish'?popIn(xIn(u),bz):1,o=TO==='squish'?popOut(xOut(u),bz):1;return Math.max(0,a*o)};
   // stretch works on whole lines: each line grows up from the bottom and squeezes the lines above it
-  const R=rows.length,sIn=TI==='stretch'&&!!U,sOut=TO==='stretch'&&!!U,pIs=1,pOs=.6;
+  // (with Letters, stretch is done letter by letter further down instead)
+  const R=rows.length,sIn=TI==='stretch'&&!!U&&rv!=='letters',sOut=TO==='stretch'&&!!U&&rv!=='letters',pIs=1,pOs=.6;
   // a slow grow with a soft overshoot (more with Bounce), so you can watch each line rise
   const grow=x=>{if(x<=0)return 0;if(x>=1)return 1;const c1=1.70158*(.25+bz),c3=c1+1,y=x-1;return 1+c3*y*y*y+c1*y*y};
   const stgR=R>1?clamp(Math.min((D*.45-pIs)/(R-1),pIs*1.05),.12,pIs*1.05):0;
-  const stgRO=stgR*.6,outR=D-(stgRO*Math.max(0,R-1)+pOs)-.04;
-  const rowW=i=>(sIn?grow((t-i*stgR)/pIs):1)*(sOut?popOut((t-(outR+(R-1-i)*stgRO))/pOs,bz):1);
+  const Rk=rv==='whole'?1:R,stgRO=stgR*.6,outR=D-(stgRO*Math.max(0,Rk-1)+pOs)-.04;
+  // Full text grows every line together; Words grows them one after another
+  const rowW=i=>{const k=rv==='whole'?0:i,ko=rv==='whole'?0:R-1-i;return(sIn?grow((t-k*stgR)/pIs):1)*(sOut?popOut((t-(outR+ko*stgRO))/pOs,bz):1)};
   const lw=st.stroke*18;
   const rowData=[];let sumR=0;
   rows.forEach((r,ri0)=>{
@@ -630,12 +636,14 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
       sum+=f*P*slot;minSlot=Math.min(minSlot,slot);rp=Math.max(rp,P);
     }
     const sk=st.style==='wave'?Math.sin(TAU*(t/D)*kc+ri)*.5:lerp(hash(pb*5.3+ri*3.1)*2-1,hash(b*5.3+ri*3.1)*2-1,e);
-    rp=Math.max(0,rp*rowW(ri0));
+    rp=Math.max(0,rp*(rv==='whole'?1:rowW(ri0)));
     rowData.push({r,items,sum,denom:Math.max(sum,minSlot<1e9?minSlot:1),rp,sk:sk*st.lean*.42,asc:r.asc+lw/2,desc:r.desc+lw/2});
     sumR+=rp;
   });
   const denR=Math.max(sumR,1);
-  let totH=0;for(const d of rowData){d.h=BH*d.rp/denR;totH+=d.h}
+  // full-text stretch: lines keep equal shares and the block itself rises from the bottom
+  const block=(sIn||sOut)&&rv==='whole'?Math.min(rowW(0),1.08):1;
+  let totH=0;for(const d of rowData){d.h=BH*d.rp/denR*block;totH+=d.h}
   let y=sIn||sOut?pad+BH-totH:pad+(BH-totH)/2; // stretch grows from the bottom edge
   ctx.fillStyle=pc.fg;ctx.strokeStyle=pc.fg;ctx.lineJoin='round';ctx.lineWidth=lw;
   for(const d of rowData){
@@ -650,8 +658,8 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
       // where this unit is in its enter and exit
       let a=U&&!sIn?it.xi:2,o=U&&!sOut?it.xo:-1;
       if(a<=0||o>=1||(TO==='none'&&o>0)){x+=sw;continue}
-      const ei=TI==='squish'||TI==='none'?1:tIn(TI,a,bz),eo=TO==='squish'||TO==='none'?0:tOut(TO,o,bz);
-      let dx=0,dy=0,s=1,fx=1,fy=1,rot=0,al=1,c0=0,c1=1;
+      const ei=TI==='squish'||TI==='none'?1:TI==='stretch'?grow(a):tIn(TI,a,bz),eo=TO==='squish'||TO==='none'?0:tOut(TO,o,bz);
+      let dx=0,dy=0,s=1,fx=1,fy=1,rot=0,al=1,c0=0,c1=1,low=false;
       const into=(k,v)=>{ // v: 1 = settled, 0 = fully away
         const r=1-v;
         if(k==='pop')s*=v;
@@ -660,6 +668,7 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
         else if(k==='fade')al*=clamp(v,0,1);
         else if(k==='spin'){rot-=r*Math.PI;s*=v}
         else if(k==='flip')fx*=v;
+        else if(k==='stretch'){fy*=v;low=true} // a letter grows up from its line's bottom
         else if(k==='wipe')c1=Math.min(c1,clamp(v,0,1));
       };
       const away=(k,q)=>{ // q: 0 = in place, 1 = gone
@@ -669,6 +678,7 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
         else if(k==='fade')al*=clamp(1-q,0,1);
         else if(k==='spin'){rot+=q*Math.PI;s*=1-q}
         else if(k==='flip')fx*=1-q;
+        else if(k==='stretch'){fy*=1-q;low=true}
         else if(k==='wipe')c0=Math.max(c0,clamp(q,0,1));
       };
       if(a<1)into(TI,ei);
@@ -677,7 +687,8 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
       const dw=sw*it.inkW/it.slot,sx=dw/it.inkW,m=it.m,gx=x+(sw-dw)/2,gc=x+sw/2;
       ctx.save();
       ctx.globalAlpha=al;
-      if(dx||dy||s!==1||fx!==1||fy!==1||rot){ctx.translate(gc+dx,cy+dy);if(rot)ctx.rotate(rot);ctx.scale(s*fx,s*fy);ctx.translate(-gc,-cy)}
+      const pv=low?y+d.h:cy;
+      if(dx||dy||s!==1||fx!==1||fy!==1||rot){ctx.translate(gc+dx,pv+dy);if(rot)ctx.rotate(rot);ctx.scale(s*fx,s*fy);ctx.translate(-gc,-pv)}
       if(c0>0||c1<1){ctx.beginPath();ctx.rect(gx-lw+(dw+2*lw)*c0,y-d.h,(dw+2*lw)*(c1-c0),d.h*3);ctx.clip()}
       ctx.translate(gx,base);ctx.scale(sx,sy);
       ctx.font=fstr(st.family,it.w);
@@ -859,28 +870,34 @@ $('scenes').onclick=pickScene;$('scenes2').onclick=pickScene;
 /* ---------- per-text transitions ---------- */
 function ensureTrans(n){
   if(!Array.isArray(S.trans))S.trans=[];
-  while(S.trans.length<n)S.trans.push({in:'squish',out:'squish'});
+  while(S.trans.length<n)S.trans.push({in:'squish',out:'squish',by:defBy(S)});
 }
 const allMode=()=>S.tmode==='all'&&M.scenes.length>1;
 const curPair=()=>allMode()?S.transAll:(S.trans[S.cur]||{in:'squish',out:'squish'});
 function syncTransUI(){
   const tr=curPair();
-  $('tNote').textContent=allMode()?'Every text uses this pair. Switch to Each text to give them their own; their earlier picks are kept.':'Squish pushes the other letters aside to make room. Stretch stacks the words and grows each line up from the bottom. The rest move letters that keep their place.';
+  $('tNote').textContent=allMode()?'Every text uses this pair. Switch to Each text to give them their own; their earlier picks are kept.':'Applies to picks what moves: the full text at once, word by word, or letter by letter. Squish pushes the other letters aside; Stretch grows up from the bottom.';
   $('tIn').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tr.in));
   $('tOut').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tr.out));
   $('tInO').textContent=TNAME[tr.in];$('tOutO').textContent=TNAME[tr.out];
+  const by=tr.by||defBy(S);
+  $('tBy').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===by));
+  $('tByO').textContent={all:'Full text',words:'Words',letters:'Letters'}[by];
 }
 function setTrans(which,kind){
   ensureTrans(M.scenes.length);curPair()[which]=kind;build();sizeCanvas();syncTransUI();persist();
   // replay the moment that just changed
   const st=S.cur*S.dur;seek(which==='in'?st:st+S.dur-1.6,true);
 }
+$('tBy').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  ensureTrans(M.scenes.length);curPair().by=b.dataset.b;syncTransUI();persist();seek(S.cur*S.dur,true)};
 $('tIn').onclick=e=>{const b=e.target.closest('button');if(b)setTrans('in',b.dataset.t)};
 $('tOut').onclick=e=>{const b=e.target.closest('button');if(b)setTrans('out',b.dataset.t)};
 $('tShuffle').onclick=()=>{
   const pool=TRANS.filter(k=>k!=='none');
   const pick=()=>({in:pool[Math.floor(Math.random()*pool.length)],out:pool[Math.floor(Math.random()*pool.length)]});
-  if(allMode())S.transAll=pick();else S.trans=S.trans.map(pick);
+  // shuffle the enter and exit; keep what each one applies to
+  if(allMode())S.transAll={...S.transAll,...pick()};else S.trans=S.trans.map(p=>({...p,...pick()}));
   build();sizeCanvas();
   syncTransUI();persist();seek(S.cur*S.dur,true);boing();
 };
