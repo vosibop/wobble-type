@@ -12,6 +12,7 @@ Every text in a sequence now has its own way of coming in and going out.
 
 - **12 transitions** for entering and leaving: Squish, Pop, Up, Down, Left, Right, Fade, Spin, Stretch, Flip, Wipe and None
 - **Per text:** pick a text in the Transitions section and give it its own enter and exit, so `LAGOS, ACCRA, BALI` can rise in, spin in and wipe in
+- **Stretch** stacks the words, one per line. The first word grows up from the bottom to fill the frame, then each next word grows in underneath and squeezes the ones above until they share the frame. On exit it plays in reverse
 - **Stagger:** run a transition on the whole text at once, word by word, or letter by letter (None plus letter by letter gives a typewriter)
 - **Each text or all texts:** give every text its own pair, or switch to "All texts" to use one pair throughout. Switching back keeps each text's own picks
 - **Shuffle transitions** picks a random pair for every text, or one shared pair in "All texts" mode
