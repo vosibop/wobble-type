@@ -20,6 +20,7 @@
    LAYOUT: panel floats on the left with rounded corners and a soft shadow; canvas fills the rest; stacks frame-first under 900px. */
 :root{color-scheme:light;--canvas:#efefec;--dot:#d3d3ce;--side:#fff;--card:#f5f5f3;--card2:#efefec;--line:#e8e8e4;--ink:#111113;--mute:#74747c;--acc:#111113;--accInk:#fff;--shadow:0 1px 2px rgb(0 0 0/.04),0 12px 40px -8px rgb(0 0 0/.12)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -327,6 +328,8 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
 
   <section class="sec">
     <h2>Transitions</h2>
+    <div class="f stack" id="tModeRow" hidden><span class="k">Apply to</span>
+      <div class="seg pills" data-k="tmode"><button data-v="each">Each text</button><button data-v="all">All texts</button></div></div>
     <div class="f stack" id="sceneRow2" hidden><span class="k">Editing text</span>
       <div class="scenes" id="scenes2"></div></div>
     <div class="f top"><span class="k">Enter<output id="tInO"></output></span>
@@ -341,7 +344,6 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
       </div></div>
     <div class="act">
       <button class="btn pri" id="tShuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l9 10h6M3 17h3l3-3.3M15 7h6M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle transitions</button>
-      <button class="btn sec2" id="tAll">Use for all texts</button>
     </div>
     <p class="note" id="tNote">Squish makes room by pushing the other letters aside. The rest move letters that keep their place.</p>
   </section>
@@ -424,10 +426,10 @@ const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)
 const even=n=>Math.max(2,Math.round(n/2)*2);
 
 /* ---------- state ---------- */
-const DEF={text:'NIGERIA, AMERICA, GHANA, BALI',split:true,pal:[],cur:0,upper:true,layout:'auto',cw:1080,ch:1080,family:'Archivo',weight:800,stroke:0,bg:'#1b1140',fg:'#b9a7ff',fgMode:'bright',edit:'bg',
+const DEF={tmode:'each',transAll:{in:'squish',out:'squish'},text:'NIGERIA, AMERICA, GHANA, BALI',split:true,pal:[],cur:0,upper:true,layout:'auto',cw:1080,ch:1080,family:'Archivo',weight:800,stroke:0,bg:'#1b1140',fg:'#b9a7ff',fgMode:'bright',edit:'bg',
   style:'jelly',wobble:.6,bounce:.75,speed:1.5,lean:.3,pulse:0,reveal:'words',dur:4,ratio:'square',pad:.03,gap:.06};
 let S={...DEF,pal:[],trans:[]};
-try{const s=JSON.parse(localStorage.getItem('wobbletype')||'null');if(s)S={...DEF,...s,pal:Array.isArray(s.pal)?s.pal:[],trans:Array.isArray(s.trans)?s.trans:[]}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('wobbletype')||'null');if(s)S={...DEF,...s,pal:Array.isArray(s.pal)?s.pal:[],trans:Array.isArray(s.trans)?s.trans:[],transAll:s.transAll&&s.transAll.in?s.transAll:{in:'squish',out:'squish'}}}catch(e){}
 let saveT;const commitPal=()=>{if(S.pal&&S.pal.length>S.cur)S.pal[S.cur]={bg:S.bg,fg:S.fg,mode:S.fgMode}};
 const persist=()=>{commitPal();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('wobbletype',JSON.stringify(S))}catch(e){}},300)};
 
@@ -566,7 +568,7 @@ function drawFrame(ctx,W,H,t,st,mo){
 // each text has an enter and an exit; units (whole text, words or letters) run them in a stagger
 const TRANS=['squish','pop','up','down','left','right','fade','spin','stretch','flip','wipe','none'];
 const TNAME={squish:'Squish',pop:'Pop',up:'Up',down:'Down',left:'Left',right:'Right',fade:'Fade',spin:'Spin',stretch:'Stretch',flip:'Flip',wipe:'Wipe',none:'None'};
-const sceneTrans=(st,si)=>(st.trans&&st.trans[si])||{in:'squish',out:'squish'};
+const sceneTrans=(st,si,multi)=>(multi&&st.tmode==='all'&&st.transAll)||(st.trans&&st.trans[si])||{in:'squish',out:'squish'};
 // how far through its entrance (0..1+, may overshoot) and exit (0 = in place, 1 = gone) a unit is
 function tIn(kind,x,bz){if(x<=0)return 0;if(x>=1)return 1;if(kind==='fade'||kind==='wipe')return cubic(x);return ease(x,clamp(bz+.15,0,1))}
 function tOut(kind,x,bz){if(x<=0)return 0;if(x>=1)return 1;if(kind==='fade'||kind==='wipe')return x*x;const c1=1.70158*(.4+bz),c3=c1+1;return c3*x*x*x-c1*x*x}
@@ -574,7 +576,7 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
   ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
   if(st.clear)ctx.clearRect(0,0,W,H);else{ctx.fillStyle=pc.bg;ctx.fillRect(0,0,W,H)}
   const rows=sc.rows;if(!rows.length)return;
-  const tr=sceneTrans(st,si),TI=tr.in,TO=tr.out;
+  const tr=sceneTrans(st,si,multi),TI=tr.in,TO=tr.out;
   const still=!multi&&TI==='none'&&TO==='none'; // a single text with no transitions loops seamlessly
   const rv=still?'off':st.reveal==='off'?'whole':st.reveal;
   const D=st.dur,A=st.wobble,bz=st.bounce;
@@ -831,10 +833,11 @@ function loadPal(i,quiet){
 function renderScenes(){
   const n=M.scenes.length;
   [['sceneRow','scenes','Edit colours for '],['sceneRow2','scenes2','Edit transitions for ']].forEach(([rid,cid,tip])=>{
-    const row=$(rid);if(!row)return;row.hidden=n<2;if(n<2)return;
+    const row=$(rid);if(!row)return;row.hidden=n<2||(rid==='sceneRow2'&&S.tmode==='all');if(row.hidden)return;
     $(cid).innerHTML=M.labels.map((l,i)=>{const p=i===S.cur?{bg:S.bg,fg:S.fg}:S.pal[i];return`<button data-i="${i}" aria-pressed="${i===S.cur}" style="background:${p.bg};color:${p.fg}"></button>`}).join('');
     $(cid).querySelectorAll('button').forEach((b,i)=>{b.textContent=M.labels[i]||' ';b.title=tip+(M.labels[i]||'')});
   });
+  $('tModeRow').hidden=n<2;
   syncTransUI();
 }
 function setPlay(on){playing=on;$('play').setAttribute('aria-label',on?'Pause':'Play');$('play').classList.toggle('on',on);$('playIco').innerHTML=on?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M7 4.5v15l12-7.5z"/>'}
@@ -848,23 +851,26 @@ function ensureTrans(n){
   if(!Array.isArray(S.trans))S.trans=[];
   while(S.trans.length<n)S.trans.push({in:'squish',out:'squish'});
 }
+const allMode=()=>S.tmode==='all'&&M.scenes.length>1;
+const curPair=()=>allMode()?S.transAll:(S.trans[S.cur]||{in:'squish',out:'squish'});
 function syncTransUI(){
-  const tr=S.trans[S.cur]||{in:'squish',out:'squish'};
+  const tr=curPair();
+  $('tNote').textContent=allMode()?'Every text uses this pair. Switch to Each text to give them their own; their earlier picks are kept.':'Squish makes room by pushing the other letters aside. The rest move letters that keep their place.';
   $('tIn').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tr.in));
   $('tOut').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tr.out));
   $('tInO').textContent=TNAME[tr.in];$('tOutO').textContent=TNAME[tr.out];
 }
 function setTrans(which,kind){
-  ensureTrans(M.scenes.length);S.trans[S.cur][which]=kind;syncTransUI();persist();
+  ensureTrans(M.scenes.length);curPair()[which]=kind;syncTransUI();persist();
   // replay the moment that just changed
   const st=S.cur*S.dur;seek(which==='in'?st:st+S.dur-1.6,true);
 }
 $('tIn').onclick=e=>{const b=e.target.closest('button');if(b)setTrans('in',b.dataset.t)};
 $('tOut').onclick=e=>{const b=e.target.closest('button');if(b)setTrans('out',b.dataset.t)};
-$('tAll').onclick=()=>{const tr=S.trans[S.cur];S.trans=S.trans.map(()=>({...tr}));syncTransUI();persist();seek(0,true);toast(`${TNAME[tr.in]} in, ${TNAME[tr.out]} out for every text`)};
 $('tShuffle').onclick=()=>{
   const pool=TRANS.filter(k=>k!=='none');
-  S.trans=S.trans.map(()=>({in:pool[Math.floor(Math.random()*pool.length)],out:pool[Math.floor(Math.random()*pool.length)]}));
+  const pick=()=>({in:pool[Math.floor(Math.random()*pool.length)],out:pool[Math.floor(Math.random()*pool.length)]});
+  if(allMode())S.transAll=pick();else S.trans=S.trans.map(pick);
   syncTransUI();persist();seek(S.cur*S.dur,true);boing();
 };
 
@@ -876,6 +882,11 @@ document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{
   S[k]=b.dataset.v;
   if(k==='fgMode'&&S.fgMode!=='manual'){S.fg=autoFg(S.bg,S.fgMode);syncColourUI()}
   if(k==='fgMode'&&S.fgMode==='manual'){S.edit='fg';syncColourUI()}
+  if(k==='tmode'){
+    // switching to All starts from the text you're looking at, so nothing jumps
+    if(S.tmode==='all'){const p=S.trans[S.cur];if(p)S.transAll={...p}}
+    renderScenes();seek(S.tmode==='all'?0:S.cur*S.dur,true);
+  }
   if(k==='layout'||k==='reveal'||k==='ratio'){build()}
   if(k==='reveal'){t0=performance.now();tP=0}
   if(k==='ratio'||k==='layout')sizeCanvas();
@@ -955,7 +966,7 @@ function syncAll(){
   syncSegs();syncFontUI();syncColourUI();fillAll();
 }
 $('reset').onclick=()=>{
-  S={...DEF,pal:[],trans:[]};window.__wobble.S=S;try{localStorage.removeItem('wobbletype')}catch(e){}
+  S={...DEF,pal:[],trans:[],transAll:{in:'squish',out:'squish'}};window.__wobble.S=S;try{localStorage.removeItem('wobbletype')}catch(e){}
   S.fg=autoFg(S.bg,S.fgMode);$('editor').hidden=true;
   syncAll();ensureFace(S.family,S.weight).then(()=>{MC.clear();build();sizeCanvas()});build();sizeCanvas();t0=performance.now();boing();toast('Back to the start');
 };
@@ -980,7 +991,7 @@ function fname(ext){return(S.text.split(',')[0].trim().split(/\s+/).join('-').re
 async function exportGif(){
   const btn=$('xGif');if(btn.disabled)return;busy(btn,0);
   try{
-    const st={...S,pal:S.pal.map(p=>({...p})),trans:S.trans.map(p=>({...p}))},mo=M;await ensureFace(st.family,st.weight);
+    const st={...S,pal:S.pal.map(p=>({...p})),trans:S.trans.map(p=>({...p})),transAll:{...S.transAll}},mo=M;await ensureFace(st.family,st.weight);
     const G=await loadGif();
     const transp=$('gifBg').value==='clear',ten=$('gifLen').value==='10',ns=mo.scenes.length;
     if(ten)st.dur=Math.max(1,10/ns);
@@ -1015,7 +1026,7 @@ async function exportGif(){
 async function exportMp4(){
   const btn=$('xMp4');if(btn.disabled)return;busy(btn,0);
   try{
-    const st={...S,pal:S.pal.map(p=>({...p})),trans:S.trans.map(p=>({...p}))},mo=M;await ensureFace(st.family,st.weight);
+    const st={...S,pal:S.pal.map(p=>({...p})),trans:S.trans.map(p=>({...p})),transAll:{...S.transAll}},mo=M;await ensureFace(st.family,st.weight);
     const TT=st.dur*mo.scenes.length;
     const[W,H]=exportSize(+$('mp4Size').value,st,mo),fps=+$('fps').value,loops=+$('loops').value,n=Math.round(TT*loops*fps);
     const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
