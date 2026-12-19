@@ -44,6 +44,7 @@ A single text set to None in and None out loops without leaving, as in V1.
 
 **Canvas and export**
 - 1:1, 4:5, 9:16, 16:9 or "Fit text", or drag the frame's handles to any size
+- Letters stretch down to the lowest tail on their line, so a Q or J doesn't leave a gap under the other letters (on by default, under Canvas)
 - GIF export: a solid or transparent background, one loop or exactly 10 seconds, at 480, 720 or 1080 px
 - MP4 export: up to 1920 px at 30 or 60 fps
 

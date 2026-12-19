@@ -382,6 +382,7 @@ details.custom>.f:first-of-type{margin-top:4px}
     <p class="note">Or drag the frame's handles. Hold Shift to keep its shape.</p>
     <div class="f"><label class="k" for="pad">Padding<output id="padO"></output></label><input type="range" id="pad" min="0" max="0.2" step="0.005"></div>
     <div class="f"><label class="k" for="gap">Letter gap<output id="gapO"></output></label><input type="range" id="gap" min="0" max="0.4" step="0.01"></div>
+    <label class="tog"><input type="checkbox" id="tails" checked> Stretch letters down to tails like Q and J</label>
   </section>
 
     <section class="sec">
@@ -446,7 +447,7 @@ const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)
 const even=n=>Math.max(2,Math.round(n/2)*2);
 
 /* ---------- state ---------- */
-const DEF={tmode:'each',transAll:{in:'squish',out:'squish'},text:'NIGERIA, AMERICA, GHANA, BALI',split:true,pal:[],cur:0,upper:true,layout:'auto',cw:1080,ch:1080,family:'Archivo',weight:800,stroke:0,bg:'#1b1140',fg:'#b9a7ff',fgMode:'bright',edit:'bg',
+const DEF={tails:true,tmode:'each',transAll:{in:'squish',out:'squish'},text:'NIGERIA, AMERICA, GHANA, BALI',split:true,pal:[],cur:0,upper:true,layout:'auto',cw:1080,ch:1080,family:'Archivo',weight:800,stroke:0,bg:'#1b1140',fg:'#b9a7ff',fgMode:'bright',edit:'bg',
   style:'jelly',wobble:.6,bounce:.75,speed:1.5,lean:.3,pulse:0,reveal:'words',dur:4,ratio:'square',pad:.03,gap:.06};
 let S={...DEF,pal:[],trans:[]};
 try{const s=JSON.parse(localStorage.getItem('wobbletype')||'null');if(s)S={...DEF,...s,pal:Array.isArray(s.pal)?s.pal:[],trans:Array.isArray(s.trans)?s.trans:[],transAll:s.transAll&&s.transAll.in?s.transAll:{in:'squish',out:'squish'}}}catch(e){}
@@ -710,7 +711,10 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
       const pv=low?y+d.h:cy;
       if(dx||dy||s!==1||fx!==1||fy!==1||rot){ctx.translate(gc+dx,pv+dy);if(rot)ctx.rotate(rot);ctx.scale(s*fx,s*fy);ctx.translate(-gc,-pv)}
       if(c0>0||c1<1){ctx.beginPath();ctx.rect(gx-lw+(dw+2*lw)*c0,y-d.h,(dw+2*lw)*(c1-c0),d.h*3);ctx.clip()}
-      ctx.translate(gx,base);ctx.scale(sx,sy);
+      // line up with tails: a letter without a tail stretches down to the lowest tail on its line (like Q's)
+      let gsy=sy,gb=base;
+      if(st.tails&&d.desc>lw/2+1){const gd=Math.max(0,m.d)+lw/2;gsy=d.h/(d.asc+gd);gb=y+d.asc*gsy}
+      ctx.translate(gx,gb);ctx.scale(sx,gsy);
       ctx.font=fstr(st.family,it.w);
       ctx.fillText(it.g.ch,lw/2-m.l,0);
       if(lw>0)ctx.strokeText(it.g.ch,lw/2-m.l,0);
@@ -996,6 +1000,7 @@ for(const k of Object.keys(FMT)){
 $('text').value=S.text;$('upper').checked=S.upper;
 $('text').addEventListener('input',e=>{S.text=e.target.value;build();sizeCanvas();persist()});
 $('upper').addEventListener('change',e=>{S.upper=e.target.checked;build();sizeCanvas();persist()});
+$('tails').checked=S.tails;$('tails').addEventListener('change',e=>{S.tails=e.target.checked;persist()});
 $('split').checked=S.split;$('split').addEventListener('change',e=>{S.split=e.target.checked;build();sizeCanvas();syncColourUI();persist()});
 
 /* ---------- font picker ---------- */
@@ -1053,7 +1058,7 @@ const fillAll=()=>document.querySelectorAll('input[type=range]').forEach(fillR);
 document.addEventListener('input',e=>{if(e.target.type==='range')fillR(e.target)});
 function syncAll(){
   for(const k of Object.keys(FMT)){const el=$(k);if(el){el.value=S[k];$(k+'O').textContent=FMT[k](+S[k])}}
-  $('text').value=S.text;$('upper').checked=S.upper;$('split').checked=S.split;
+  $('text').value=S.text;$('upper').checked=S.upper;$('split').checked=S.split;$('tails').checked=S.tails;
   syncSegs();syncFontUI();syncColourUI();fillAll();
 }
 $('reset').onclick=()=>{
