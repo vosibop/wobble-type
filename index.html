@@ -189,6 +189,10 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
 /* ---- narrow screens: frame on top, panel below ---- */
 @media(max-width:420px){.editor{grid-template-columns:110px minmax(0,1fr)}.wheel{width:110px;height:110px}}
 
+/* ---- transition tiles ---- */
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles.t4 button{padding:8px 2px 6px;font-size:11px}
+.tiles.t4 svg{width:32px;height:20px}
 /* ---- stacked rows (label above control) ---- */
 .scenes{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
 .scenes button{width:100%;text-align:left;padding:9px 10px!important;min-height:36px}
@@ -318,13 +322,28 @@ input[type=range]:disabled{opacity:.3;cursor:not-allowed}
     <div class="f"><label class="k" for="speed">Speed<output id="speedO"></output></label><input type="range" id="speed" min="0.5" max="4" step="0.1"></div>
     <div class="f"><label class="k" for="lean">Lean<output id="leanO"></output></label><input type="range" id="lean" min="0" max="1" step="0.01"></div>
     <div class="f"><label class="k" for="pulse">Weight pulse<output id="pulseO"></output></label><input type="range" id="pulse" min="0" max="1" step="0.01"></div>
-    <div class="f top"><span class="k">Reveal</span>
+    <div class="f"><label class="k" for="dur">Time per text<output id="durO"></output></label><input type="range" id="dur" min="2" max="10" step="0.5"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Transitions</h2>
+    <div class="f stack" id="sceneRow2" hidden><span class="k">Editing text</span>
+      <div class="scenes" id="scenes2"></div></div>
+    <div class="f top"><span class="k">Enter<output id="tInO"></output></span>
+      <div class="tiles t4" id="tIn" role="group" aria-label="How the text comes in"><button data-t="squish"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="5" width="5" height="14" rx="1.5"/><rect class="fl" x="12" y="5" width="22" height="14" rx="2"/></svg>Squish</button><button data-t="pop"><svg viewBox="0 0 38 24"><rect class="fl" x="14" y="7" width="10" height="10" rx="2"/><rect x="8" y="2" width="22" height="20" rx="3" stroke-dasharray="3 2.5"/></svg>Pop</button><button data-t="up"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="11" width="14" height="11" rx="2"/><path d="M19 8V2M16 5l3-3 3 3"/></svg>Up</button><button data-t="down"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="2" width="14" height="11" rx="2"/><path d="M19 16v6M16 19l3 3 3-3"/></svg>Down</button><button data-t="left"><svg viewBox="0 0 38 24"><rect class="fl" x="20" y="6" width="12" height="12" rx="2"/><path d="M15 12H5M8 9l-3 3 3 3"/></svg>Left</button><button data-t="right"><svg viewBox="0 0 38 24"><rect class="fl" x="6" y="6" width="12" height="12" rx="2"/><path d="M23 12h10M30 9l3 3-3 3"/></svg>Right</button><button data-t="fade"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="6" width="8" height="12" rx="1.5" opacity=".2"/><rect class="fl" x="15" y="6" width="8" height="12" rx="1.5" opacity=".55"/><rect class="fl" x="26" y="6" width="8" height="12" rx="1.5"/></svg>Fade</button><button data-t="spin"><svg viewBox="0 0 38 24"><path d="M27 12a8 8 0 1 1-2.3-5.6"/><path d="M27 3v4h-4"/></svg>Spin</button><button data-t="stretch"><svg viewBox="0 0 38 24"><rect class="fl" x="13" y="9" width="12" height="6" rx="1.5"/><path d="M19 1v5M17 3l2-2 2 2M19 23v-5M17 21l2 2 2-2"/></svg>Stretch</button><button data-t="flip"><svg viewBox="0 0 38 24"><rect x="10" y="4" width="18" height="16" rx="2"/><rect class="fl" x="10" y="4" width="9" height="16" rx="2"/><path d="M19 1v22" stroke-dasharray="2.5 2"/></svg>Flip</button><button data-t="wipe"><svg viewBox="0 0 38 24"><rect x="6" y="4" width="26" height="16" rx="2"/><rect class="fl" x="6" y="4" width="14" height="16" rx="2"/></svg>Wipe</button><button data-t="none"><svg viewBox="0 0 38 24"><rect class="fl" x="10" y="4" width="18" height="16" rx="2"/></svg>None</button></div></div>
+    <div class="f top"><span class="k">Exit<output id="tOutO"></output></span>
+      <div class="tiles t4" id="tOut" role="group" aria-label="How the text leaves"><button data-t="squish"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="5" width="5" height="14" rx="1.5"/><rect class="fl" x="12" y="5" width="22" height="14" rx="2"/></svg>Squish</button><button data-t="pop"><svg viewBox="0 0 38 24"><rect class="fl" x="14" y="7" width="10" height="10" rx="2"/><rect x="8" y="2" width="22" height="20" rx="3" stroke-dasharray="3 2.5"/></svg>Pop</button><button data-t="up"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="11" width="14" height="11" rx="2"/><path d="M19 8V2M16 5l3-3 3 3"/></svg>Up</button><button data-t="down"><svg viewBox="0 0 38 24"><rect class="fl" x="12" y="2" width="14" height="11" rx="2"/><path d="M19 16v6M16 19l3 3 3-3"/></svg>Down</button><button data-t="left"><svg viewBox="0 0 38 24"><rect class="fl" x="20" y="6" width="12" height="12" rx="2"/><path d="M15 12H5M8 9l-3 3 3 3"/></svg>Left</button><button data-t="right"><svg viewBox="0 0 38 24"><rect class="fl" x="6" y="6" width="12" height="12" rx="2"/><path d="M23 12h10M30 9l3 3-3 3"/></svg>Right</button><button data-t="fade"><svg viewBox="0 0 38 24"><rect class="fl" x="4" y="6" width="8" height="12" rx="1.5" opacity=".2"/><rect class="fl" x="15" y="6" width="8" height="12" rx="1.5" opacity=".55"/><rect class="fl" x="26" y="6" width="8" height="12" rx="1.5"/></svg>Fade</button><button data-t="spin"><svg viewBox="0 0 38 24"><path d="M27 12a8 8 0 1 1-2.3-5.6"/><path d="M27 3v4h-4"/></svg>Spin</button><button data-t="stretch"><svg viewBox="0 0 38 24"><rect class="fl" x="13" y="9" width="12" height="6" rx="1.5"/><path d="M19 1v5M17 3l2-2 2 2M19 23v-5M17 21l2 2 2-2"/></svg>Stretch</button><button data-t="flip"><svg viewBox="0 0 38 24"><rect x="10" y="4" width="18" height="16" rx="2"/><rect class="fl" x="10" y="4" width="9" height="16" rx="2"/><path d="M19 1v22" stroke-dasharray="2.5 2"/></svg>Flip</button><button data-t="wipe"><svg viewBox="0 0 38 24"><rect x="6" y="4" width="26" height="16" rx="2"/><rect class="fl" x="6" y="4" width="14" height="16" rx="2"/></svg>Wipe</button><button data-t="none"><svg viewBox="0 0 38 24"><rect class="fl" x="10" y="4" width="18" height="16" rx="2"/></svg>None</button></div></div>
+    <div class="f top"><span class="k">Stagger</span>
       <div class="seg tiles" data-k="reveal">
-        <button data-v="off"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="32" height="14" rx="2"/></svg>Off</button>
+        <button data-v="off"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="32" height="14" rx="2"/></svg>All at once</button>
         <button data-v="words"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="14" height="14" rx="2"/><rect x="21" y="5" width="14" height="14" rx="2" stroke-dasharray="3 2.5"/></svg>By word</button>
         <button data-v="letters"><svg viewBox="0 0 38 24"><rect class="fl" x="3" y="5" width="6" height="14" rx="1.5"/><rect class="fl" x="11" y="8" width="6" height="11" rx="1.5"/><rect class="fl" x="19" y="12" width="6" height="7" rx="1.5"/><rect x="27" y="16" width="6" height="3" rx="1.5"/></svg>By letter</button>
       </div></div>
-    <div class="f"><label class="k" for="dur">Time per text<output id="durO"></output></label><input type="range" id="dur" min="2" max="10" step="0.5"></div>
+    <div class="act">
+      <button class="btn pri" id="tShuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l9 10h6M3 17h3l3-3.3M15 7h6M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle transitions</button>
+      <button class="btn sec2" id="tAll">Use for all texts</button>
+    </div>
+    <p class="note" id="tNote">Squish makes room by pushing the other letters aside. The rest move letters that keep their place.</p>
   </section>
 
   <section class="sec">
@@ -407,8 +426,8 @@ const even=n=>Math.max(2,Math.round(n/2)*2);
 /* ---------- state ---------- */
 const DEF={text:'NIGERIA, AMERICA, GHANA, BALI',split:true,pal:[],cur:0,upper:true,layout:'auto',cw:1080,ch:1080,family:'Archivo',weight:800,stroke:0,bg:'#1b1140',fg:'#b9a7ff',fgMode:'bright',edit:'bg',
   style:'jelly',wobble:.6,bounce:.75,speed:1.5,lean:.3,pulse:0,reveal:'words',dur:4,ratio:'square',pad:.03,gap:.06};
-let S={...DEF,pal:[]};
-try{const s=JSON.parse(localStorage.getItem('wobbletype')||'null');if(s)S={...DEF,...s,pal:Array.isArray(s.pal)?s.pal:[]}}catch(e){}
+let S={...DEF,pal:[],trans:[]};
+try{const s=JSON.parse(localStorage.getItem('wobbletype')||'null');if(s)S={...DEF,...s,pal:Array.isArray(s.pal)?s.pal:[],trans:Array.isArray(s.trans)?s.trans:[]}}catch(e){}
 let saveT;const commitPal=()=>{if(S.pal&&S.pal.length>S.cur)S.pal[S.cur]={bg:S.bg,fg:S.fg,mode:S.fgMode}};
 const persist=()=>{commitPal();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('wobbletype',JSON.stringify(S))}catch(e){}},300)};
 
@@ -490,7 +509,7 @@ function build(){
   const parts=sceneTexts();
   const scenes=parts.map(buildScene);
   M={scenes,labels:parts,aspect:Math.max(...scenes.map(x=>x.aspect))};
-  ensurePal(parts.length);
+  ensurePal(parts.length);ensureTrans(parts.length);
   if(typeof renderScenes==='function')renderScenes();
   const dO=$('durO');if(dO)dO.textContent=S.dur.toFixed(1)+'s'+(scenes.length>1?' each':'');
 }
@@ -543,23 +562,36 @@ function drawFrame(ctx,W,H,t,st,mo){
   const z=sceneAt(t,st,mo);
   drawScene(ctx,W,H,z.lt,st,mo.scenes[z.si],z,z.si,z.n>1);
 }
+/* ---------- transitions ---------- */
+// each text has an enter and an exit; units (whole text, words or letters) run them in a stagger
+const TRANS=['squish','pop','up','down','left','right','fade','spin','stretch','flip','wipe','none'];
+const TNAME={squish:'Squish',pop:'Pop',up:'Up',down:'Down',left:'Left',right:'Right',fade:'Fade',spin:'Spin',stretch:'Stretch',flip:'Flip',wipe:'Wipe',none:'None'};
+const sceneTrans=(st,si)=>(st.trans&&st.trans[si])||{in:'squish',out:'squish'};
+// how far through its entrance (0..1+, may overshoot) and exit (0 = in place, 1 = gone) a unit is
+function tIn(kind,x,bz){if(x<=0)return 0;if(x>=1)return 1;if(kind==='fade'||kind==='wipe')return cubic(x);return ease(x,clamp(bz+.15,0,1))}
+function tOut(kind,x,bz){if(x<=0)return 0;if(x>=1)return 1;if(kind==='fade'||kind==='wipe')return x*x;const c1=1.70158*(.4+bz),c3=c1+1;return c3*x*x*x-c1*x*x}
 function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
-  ctx.setTransform(1,0,0,1,0,0);
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
   if(st.clear)ctx.clearRect(0,0,W,H);else{ctx.fillStyle=pc.bg;ctx.fillRect(0,0,W,H)}
   const rows=sc.rows;if(!rows.length)return;
-  const rv=st.reveal==='off'?(multi?'whole':'off'):st.reveal;
+  const tr=sceneTrans(st,si),TI=tr.in,TO=tr.out;
+  const still=!multi&&TI==='none'&&TO==='none'; // a single text with no transitions loops seamlessly
+  const rv=still?'off':st.reveal==='off'?'whole':st.reveal;
   const D=st.dur,A=st.wobble,bz=st.bounce;
   const fi=wInfo(BY.get(st.family));
   const pad=st.pad*Math.min(W,H),BW=W-2*pad,BH=H-2*pad;
   const N=Math.max(1,Math.round(D*st.speed));
   const bt=(t/D)*N,b=Math.floor(bt)%N,pb=(b-1+N)%N,e=ease(Math.min(1,(bt-Math.floor(bt))/.85),bz);
   const kc=Math.max(1,Math.round(N/2));
-  // reveal timeline
+  // enter/exit timeline
   const U=rv==='off'?0:rv==='whole'?1:sc.units;
-  const pI=.62,pO=.42;
+  const slow=k=>k==='up'||k==='down'||k==='left'||k==='right'||k==='spin';
+  const pI=slow(TI)?.8:.62,pO=slow(TO)?.55:.42;
   const stg=U>1?clamp((D*.32-pI)/(U-1),.035,.24):0;
   const stgO=stg*.55,outStart=D-(stgO*Math.max(0,U-1)+pO)-.04;
-  const pres=u=>U?Math.max(0,popIn((t-u*stg)/pI,bz)*popOut((t-(outStart+(U-1-u)*stgO))/pO,bz)):1;
+  const xIn=u=>U?(t-u*stg)/pI:2, xOut=u=>U?(t-(outStart+(U-1-u)*stgO))/pO:-1;
+  // squish changes how much width a unit takes; the other transitions move units that keep their place
+  const pres=u=>{if(!U)return 1;const a=TI==='squish'?popIn(xIn(u),bz):1,o=TO==='squish'?popOut(xOut(u),bz):1;return Math.max(0,a*o)};
   const lw=st.stroke*18;
   const rowData=[];let sumR=0;
   rows.forEach((r,ri0)=>{
@@ -569,7 +601,8 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
     const gN=st.gap*r.asc;
     let sum=0,minSlot=1e9,rp=0;const items=[];
     for(const g of r.gl){
-      const P=pres(rv==='letters'?g.letter:rv==='whole'?0:g.word);
+      const u=rv==='letters'?g.letter:rv==='whole'?0:g.word;
+      const P=pres(u);
       if(g.sp){const m=gm(st.family,st.weight,' ');const slot=m.adv*.45;items.push({g,F:P,slot,sp:true});sum+=P*slot;continue}
       const ph=TAU*(t/D)*kc;
       const wave=Math.sin(ph-g.k*.9-ri*1.3)*.5+Math.sin(2*ph+g.k*1.7+ri)*.25;
@@ -580,7 +613,7 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
       if(fi.vf&&st.pulse>0)w=Math.round(clamp(w+st.pulse*(f-1)*(fi.max-fi.min)*.4,fi.min,fi.max)/10)*10;
       const m=gm(st.family,w,g.ch);
       const inkW=m.r-m.l+lw,slot=inkW+gN;
-      items.push({g,F:f*P,slot,inkW,m,w});
+      items.push({g,F:f*P,slot,inkW,m,w,xi:xIn(u),xo:xOut(u)});
       sum+=f*P*slot;minSlot=Math.min(minSlot,slot);rp=Math.max(rp,P);
     }
     const sk=st.style==='wave'?Math.sin(TAU*(t/D)*kc+ri)*.5:lerp(hash(pb*5.3+ri*3.1)*2-1,hash(b*5.3+ri*3.1)*2-1,e);
@@ -600,9 +633,41 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
     for(const it of d.items){
       const sw=BW*it.F*it.slot/d.denom;
       if(it.sp||sw<.3){x+=sw;continue}
-      const dw=sw*it.inkW/it.slot,sx=dw/it.inkW,m=it.m;
+      // where this unit is in its enter and exit
+      let a=U?it.xi:2,o=U?it.xo:-1;
+      if(a<=0||o>=1||(TO==='none'&&o>0)){x+=sw;continue}
+      const ei=TI==='squish'||TI==='none'?1:tIn(TI,a,bz),eo=TO==='squish'||TO==='none'?0:tOut(TO,o,bz);
+      let dx=0,dy=0,s=1,fx=1,fy=1,rot=0,al=1,c0=0,c1=1;
+      const into=(k,v)=>{ // v: 1 = settled, 0 = fully away
+        const r=1-v;
+        if(k==='pop')s*=v;
+        else if(k==='up')dy+=r*H; else if(k==='down')dy-=r*H;
+        else if(k==='left')dx+=r*W; else if(k==='right')dx-=r*W;
+        else if(k==='fade')al*=clamp(v,0,1);
+        else if(k==='spin'){rot-=r*Math.PI;s*=v}
+        else if(k==='stretch')fy*=v;
+        else if(k==='flip')fx*=v;
+        else if(k==='wipe')c1=Math.min(c1,clamp(v,0,1));
+      };
+      const away=(k,q)=>{ // q: 0 = in place, 1 = gone
+        if(k==='pop')s*=1-q;
+        else if(k==='up')dy-=q*H; else if(k==='down')dy+=q*H;
+        else if(k==='left')dx-=q*W; else if(k==='right')dx+=q*W;
+        else if(k==='fade')al*=clamp(1-q,0,1);
+        else if(k==='spin'){rot+=q*Math.PI;s*=1-q}
+        else if(k==='stretch')fy*=1-q;
+        else if(k==='flip')fx*=1-q;
+        else if(k==='wipe')c0=Math.max(c0,clamp(q,0,1));
+      };
+      if(a<1)into(TI,ei);
+      if(o>0)away(TO,eo);
+      if(al<=.003||Math.abs(s)<.003||Math.abs(fx)<.003||Math.abs(fy)<.003||c1<=c0){x+=sw;continue}
+      const dw=sw*it.inkW/it.slot,sx=dw/it.inkW,m=it.m,gx=x+(sw-dw)/2,gc=x+sw/2;
       ctx.save();
-      ctx.translate(x+(sw-dw)/2,base);ctx.scale(sx,sy);
+      ctx.globalAlpha=al;
+      if(dx||dy||s!==1||fx!==1||fy!==1||rot){ctx.translate(gc+dx,cy+dy);if(rot)ctx.rotate(rot);ctx.scale(s*fx,s*fy);ctx.translate(-gc,-cy)}
+      if(c0>0||c1<1){ctx.beginPath();ctx.rect(gx-lw+(dw+2*lw)*c0,y-d.h,(dw+2*lw)*(c1-c0),d.h*3);ctx.clip()}
+      ctx.translate(gx,base);ctx.scale(sx,sy);
       ctx.font=fstr(st.family,it.w);
       ctx.fillText(it.g.ch,lw/2-m.l,0);
       if(lw>0)ctx.strokeText(it.g.ch,lw/2-m.l,0);
@@ -612,6 +677,7 @@ function drawScene(ctx,W,H,t,st,sc,pc,si,multi){
     ctx.restore();
     y+=d.h;
   }
+  ctx.globalAlpha=1;
 }
 
 /* ---------- preview loop ---------- */
@@ -763,15 +829,44 @@ function loadPal(i,quiet){
   if(!quiet){syncSegs();syncColourUI()}
 }
 function renderScenes(){
-  const n=M.scenes.length,row=$('sceneRow');if(!row)return;
-  row.hidden=n<2;if(n<2)return;
-  $('scenes').innerHTML=M.labels.map((l,i)=>{const p=i===S.cur?{bg:S.bg,fg:S.fg}:S.pal[i];return`<button data-i="${i}" aria-pressed="${i===S.cur}" style="background:${p.bg};color:${p.fg}"></button>`}).join('');
-  $('scenes').querySelectorAll('button').forEach((b,i)=>{b.textContent=M.labels[i]||' ';b.title='Edit colours for '+(M.labels[i]||'')});
+  const n=M.scenes.length;
+  [['sceneRow','scenes','Edit colours for '],['sceneRow2','scenes2','Edit transitions for ']].forEach(([rid,cid,tip])=>{
+    const row=$(rid);if(!row)return;row.hidden=n<2;if(n<2)return;
+    $(cid).innerHTML=M.labels.map((l,i)=>{const p=i===S.cur?{bg:S.bg,fg:S.fg}:S.pal[i];return`<button data-i="${i}" aria-pressed="${i===S.cur}" style="background:${p.bg};color:${p.fg}"></button>`}).join('');
+    $(cid).querySelectorAll('button').forEach((b,i)=>{b.textContent=M.labels[i]||' ';b.title=tip+(M.labels[i]||'')});
+  });
+  syncTransUI();
 }
-$('scenes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
-  loadPal(i);renderScenes();
-  const v=i*S.dur+S.dur*.45;tP=v;playing=false;$('play').setAttribute('aria-label','Play');$('play').classList.remove('on');$('playIco').innerHTML='<path d="M7 4.5v15l12-7.5z"/>';
-  persist();boing();};
+function setPlay(on){playing=on;$('play').setAttribute('aria-label',on?'Pause':'Play');$('play').classList.toggle('on',on);$('playIco').innerHTML=on?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M7 4.5v15l12-7.5z"/>'}
+function seek(v,play){v=Math.max(0,v);tP=v;t0=performance.now()-v*1000;setPlay(play)}
+const pickScene=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+  loadPal(i);renderScenes();seek(i*S.dur+S.dur*.45,false);persist();boing();};
+$('scenes').onclick=pickScene;$('scenes2').onclick=pickScene;
+
+/* ---------- per-text transitions ---------- */
+function ensureTrans(n){
+  if(!Array.isArray(S.trans))S.trans=[];
+  while(S.trans.length<n)S.trans.push({in:'squish',out:'squish'});
+}
+function syncTransUI(){
+  const tr=S.trans[S.cur]||{in:'squish',out:'squish'};
+  $('tIn').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tr.in));
+  $('tOut').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tr.out));
+  $('tInO').textContent=TNAME[tr.in];$('tOutO').textContent=TNAME[tr.out];
+}
+function setTrans(which,kind){
+  ensureTrans(M.scenes.length);S.trans[S.cur][which]=kind;syncTransUI();persist();
+  // replay the moment that just changed
+  const st=S.cur*S.dur;seek(which==='in'?st:st+S.dur-1.6,true);
+}
+$('tIn').onclick=e=>{const b=e.target.closest('button');if(b)setTrans('in',b.dataset.t)};
+$('tOut').onclick=e=>{const b=e.target.closest('button');if(b)setTrans('out',b.dataset.t)};
+$('tAll').onclick=()=>{const tr=S.trans[S.cur];S.trans=S.trans.map(()=>({...tr}));syncTransUI();persist();seek(0,true);toast(`${TNAME[tr.in]} in, ${TNAME[tr.out]} out for every text`)};
+$('tShuffle').onclick=()=>{
+  const pool=TRANS.filter(k=>k!=='none');
+  S.trans=S.trans.map(()=>({in:pool[Math.floor(Math.random()*pool.length)],out:pool[Math.floor(Math.random()*pool.length)]}));
+  syncTransUI();persist();seek(S.cur*S.dur,true);boing();
+};
 
 /* ---------- segmented + sliders ---------- */
 function syncSegs(){document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.k]===b.dataset.v)))}
@@ -860,7 +955,7 @@ function syncAll(){
   syncSegs();syncFontUI();syncColourUI();fillAll();
 }
 $('reset').onclick=()=>{
-  S={...DEF,pal:[]};window.__wobble.S=S;try{localStorage.removeItem('wobbletype')}catch(e){}
+  S={...DEF,pal:[],trans:[]};window.__wobble.S=S;try{localStorage.removeItem('wobbletype')}catch(e){}
   S.fg=autoFg(S.bg,S.fgMode);$('editor').hidden=true;
   syncAll();ensureFace(S.family,S.weight).then(()=>{MC.clear();build();sizeCanvas()});build();sizeCanvas();t0=performance.now();boing();toast('Back to the start');
 };
@@ -885,7 +980,7 @@ function fname(ext){return(S.text.split(',')[0].trim().split(/\s+/).join('-').re
 async function exportGif(){
   const btn=$('xGif');if(btn.disabled)return;busy(btn,0);
   try{
-    const st={...S,pal:S.pal.map(p=>({...p}))},mo=M;await ensureFace(st.family,st.weight);
+    const st={...S,pal:S.pal.map(p=>({...p})),trans:S.trans.map(p=>({...p}))},mo=M;await ensureFace(st.family,st.weight);
     const G=await loadGif();
     const transp=$('gifBg').value==='clear',ten=$('gifLen').value==='10',ns=mo.scenes.length;
     if(ten)st.dur=Math.max(1,10/ns);
@@ -920,7 +1015,7 @@ async function exportGif(){
 async function exportMp4(){
   const btn=$('xMp4');if(btn.disabled)return;busy(btn,0);
   try{
-    const st={...S,pal:S.pal.map(p=>({...p}))},mo=M;await ensureFace(st.family,st.weight);
+    const st={...S,pal:S.pal.map(p=>({...p})),trans:S.trans.map(p=>({...p}))},mo=M;await ensureFace(st.family,st.weight);
     const TT=st.dur*mo.scenes.length;
     const[W,H]=exportSize(+$('mp4Size').value,st,mo),fps=+$('fps').value,loops=+$('loops').value,n=Math.round(TT*loops*fps);
     const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');

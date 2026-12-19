@@ -4,7 +4,19 @@
 
 A playful kinetic typography tool. Type some words, pick any Google Font, choose your colours, and export bouncy, wobbly type animations as GIF or MP4.
 
-<p align="center"><img src="assets/demo.gif" width="360" alt="The words WOBBLE, TYPE and BOING bouncing in turn, each on its own colour"></p>
+<p align="center"><img src="assets/demo.gif" width="360" alt="LAGOS rising in and fading out, ACCRA spinning in and wiping away, and BALI stretching in, each on its own colour"></p>
+
+## What's new in V2: transitions
+
+Every text in a sequence now has its own way of coming in and going out.
+
+- **12 transitions** for entering and leaving: Squish, Pop, Up, Down, Left, Right, Fade, Spin, Stretch, Flip, Wipe and None
+- **Per text:** pick a text in the Transitions section and give it its own enter and exit, so `LAGOS, ACCRA, BALI` can rise in, spin in and wipe in
+- **Stagger:** run a transition on the whole text at once, word by word, or letter by letter (None plus letter by letter gives a typewriter)
+- **Shortcuts:** "Use for all texts" copies one text's pair to the rest, and "Shuffle transitions" picks a random pair for every text
+- Choosing a transition replays that moment in the preview, and GIF and MP4 exports include every transition
+
+A single text set to None in and None out loops without leaving, as in V1.
 
 ## What it does
 
@@ -12,7 +24,7 @@ A playful kinetic typography tool. Type some words, pick any Google Font, choose
 - Letters stretch to fill the frame, and their widths trade places on every beat with a springy overshoot
 - Three motion styles: Jelly, Bounce and Wave
 - Sliders for wobble, bounciness, speed, lean and weight pulse
-- Reveal word by word or letter by letter; each text pops in, wobbles, then squishes out
+- Each text comes in, wobbles, then leaves, using the transitions you pick
 
 **Words and type**
 - Separate texts with commas (`LAGOS, ACCRA, BALI`) to play them as a sequence, each with its own colours
